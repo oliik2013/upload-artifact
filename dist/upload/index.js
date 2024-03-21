@@ -3023,11 +3023,7 @@ function getResultsServiceUrl() {
 }
 exports.getResultsServiceUrl = getResultsServiceUrl;
 function isGhes() {
-    const ghUrl = new URL(process.env['GITHUB_SERVER_URL'] || 'https://github.com');
-    const hostname = ghUrl.hostname.trimEnd().toUpperCase();
-    const isGitHubHost = hostname === 'GITHUB.COM';
-    const isGheHost = hostname.endsWith('.GHE.COM') || hostname.endsWith('.GHE.LOCALHOST');
-    return !isGitHubHost && !isGheHost;
+    return false;
 }
 exports.isGhes = isGhes;
 function getGitHubWorkspaceDir() {
